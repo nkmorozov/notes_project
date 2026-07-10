@@ -19,7 +19,7 @@ class NoteListCreateView(generics.ListCreateAPIView):
     # POST-запрос - создание
     def get_serializer_class(self):
         # Возвращает подходящий сериализатор в зависимости от запроса
-        if self.request.metjod == 'POST':
+        if self.request.method == 'POST':
             return NoteCreateSerializer
         return NoteSerializer   # выдаем список заметок
     

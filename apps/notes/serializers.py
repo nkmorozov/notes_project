@@ -31,10 +31,11 @@ class NoteCreateSerializer(NoteSerializer):
 
 
 class NoteUpdateSerializer(NoteSerializer):
-    # этот сериализатор делает поля для обновления заметок необязательными
-    title = serializers.CharField(required=False)
-    content = serializers.CharField(required=False)
-
+    class Meta(NoteSerializer.Meta):
+        extra_kwargs = {
+            'title': {'required': False},
+            'content': {'required': False},
+        }
     # если человек хочет обновить заметку, то теперь
     # title и content необязательные.
 
